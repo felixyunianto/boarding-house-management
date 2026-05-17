@@ -1,0 +1,30 @@
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .dashboard-main {
+        margin-left: 0;
+    }
+
+    .dashboard-content {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        height: auto;
+        padding: 18px;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .navbar-title {
+        font-size: 22px;
+    }
+
+    .dashboard-content {
+        padding: 18px;
+    }
+}

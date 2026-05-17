@@ -1,0 +1,111 @@
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.input-wrapper {
+    height: 52px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: white;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
+}
+
+.input-wrapper i {
+    font-size: 20px;
+    color: #94a3b8;
+}
+
+.input-wrapper input,
+.input-wrapper select,
+.input-wrapper textarea {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: #0f172a;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background: transparent;
+}
+
+.input-wrapper textarea {
+    resize: none;
+    padding: 14px 0;
+}
+
+.text-error {
+    display: block;
+    margin-top: 8px;
+    color: var(--color-danger);
+    font-size: 13px;
+}
+
+.input-wrapper.input-error {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.08);
+}
+
+.input-wrapper input:-webkit-autofill,
+.input-wrapper input:-webkit-autofill:hover,
+.input-wrapper input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px white inset !important;
+    -webkit-text-fill-color: #0f172a !important;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+.textarea-wrapper {
+    height: auto;
+}
+
+.textarea-wrapper textarea {
+    min-height: 100px;
+    resize: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-grid-full {
+    grid-column: span 2;
+}
+
+.modal-section + .modal-section {
+    margin-top: 28px;
+}
+
+.modal-section-header {
+    margin-bottom: 20px;
+}
+
+.select-wrapper {
+    width: 100%;
+}
+
+.select-wrapper select {
+    width: 100%;
+}

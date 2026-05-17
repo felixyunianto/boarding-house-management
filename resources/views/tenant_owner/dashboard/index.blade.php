@@ -1,0 +1,95 @@
+@extends('layouts.tenant-owner')
+
+@section('content')
+<div class="stat-grid">
+    <x-status-card icon="mdi-door" label="Total Kamar" value="{{ $stats['total_rooms'] ?? 0 }}" description="Semua kamar terdaftar" />
+    <x-status-card icon="mdi-bed" label="Kamar Terisi" value="{{ $stats['occupied_rooms'] ?? 0 }}" description="Sedang ditempati" color="success" />
+    <x-status-card icon="mdi-bed-empty" label="Kamar Kosong" value="{{ $stats['available_rooms'] ?? 0 }}" description="Belum ditempati" color="warning" />
+    <x-status-card icon="mdi-account-check-outline" label="Penghuni Aktif" value="{{ $stats['active_residents'] ?? 0 }}" description="Penghuni aktif" color="primary" />
+    <x-status-card icon="mdi-account-clock-outline" label="Penghuni Pending" value="{{ $stats['pending_residents'] ?? 0 }}" description="Menunggu aktivasi" color="danger" />
+</div>
+
+<div class="dashboard-grid">
+    <div class="dashboard-card">
+        <div class="dashboard-card-header">
+            <h3>Penghuni Terbaru</h3>
+            <a href="{{ route('tenant-owner.residents.index', ['tenant' => request()->route('tenant')]) }}">Lihat semua</a>
+        </div>
+
+        <div class="dashboard-list">
+            @forelse ($latestResidents as $resident)
+            <div class="dashboard-list-item">
+                <div class="dashboard-avatar">
+                    {{ strtoupper(substr($resident->user->name ?? 'U', 0, 1)) }}
+                </div>
+
+                <div class="dashboard-list-content">
+                    <strong>{{ $resident->user->name ?? '-' }}</strong>
+                    <span>{{ $resident->user->email ?? '-' }}</span>
+                </div>
+
+                <span class="badge {{ $resident->user->status === 'active' ? 'success' : 'warning' }}">
+                    {{ $resident->user->status === 'active' ? 'Aktif' : 'Pending' }}
+                </span>
+
+                <span class="dashboard-room">
+                    Kamar {{ $resident->room->name ?? '-' }}
+                </span>
+            </div>
+            @empty
+            <div class="dashboard-empty">Belum ada penghuni terbaru.</div>
+            @endforelse
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-card-header">
+            <h3>Aktivitas Terbaru</h3>
+            <a href="#">Lihat semua</a>
+        </div>
+
+        <div class="dashboard-timeline">
+            @forelse ($activities ?? [] as $activity)
+            <div class="dashboard-timeline-item">
+                <div class="dashboard-timeline-icon">
+                    <i class="mdi {{ $activity['icon'] }}"></i>
+                </div>
+
+                <div>
+                    <strong>{{ $activity['title'] }}</strong>
+                    <span>{{ $activity['description'] }}</span>
+                </div>
+
+                <small>{{ $activity['time'] }}</small>
+            </div>
+            @empty
+            <div class="dashboard-empty">Belum ada aktivitas terbaru.</div>
+            @endforelse
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-card occupancy-card">
+    <div class="dashboard-card-header">
+        <h3>Tingkat Hunian</h3>
+    </div>
+
+    <div class="occupancy-content">
+        <div class="occupancy-summary">
+            <div class="occupancy-bar">
+                <div class="occupancy-progress" style="--width: {{ $stats['occupancy_rate'] ?? 0 }}%;"></div>
+            </div>
+
+            <strong>{{ $stats['occupancy_rate'] ?? 0 }}%</strong>
+
+            <p>
+                {{ $stats['occupied_rooms'] ?? 0 }} dari {{ $stats['total_rooms'] ?? 0 }} kamar terisi
+            </p>
+        </div>
+
+        <div class="occupancy-chart-placeholder">
+            <span>Grafik hunian akan ditampilkan di sini</span>
+        </div>
+    </div>
+</div>
+@endsection

@@ -1,0 +1,72 @@
+.invitation-page {
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, rgba(79,70,229,.10), transparent 34%), var(--color-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.invitation-card {
+    width: 100%;
+    max-width: 460px;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-lg);
+}
+
+.invitation-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+}
+
+.invitation-brand-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #EEF2FF;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+}
+
+.invitation-brand h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.invitation-brand span {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.invitation-header {
+    margin-bottom: 28px;
+}
+
+.invitation-header h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+.invitation-header p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+}
+
+.w-full {
+    width: 100%;
+}

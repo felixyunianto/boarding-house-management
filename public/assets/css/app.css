@@ -1,0 +1,35 @@
+/* Utilities */
+@import url('./utilities/reset.css');
+@import url('./utilities/variables.css');
+
+/* Layouts */
+@import url('./layouts/dashboard.css');
+@import url('./layouts/sidebar.css');
+@import url('./layouts/navbar.css');
+@import url('./layouts/guest.css');
+
+/* Pages */
+@import url('./pages/landing.css');
+@import url('./pages/login.css');
+@import url('./pages/register.css');
+@import url('./pages/invitation.css');
+@import url('./pages/resident-show.css');
+
+/* Owner */
+@import url('./pages/tenants.css');
+
+/* Tenant Owner */
+@import url('./pages/room.css');
+@import url('./pages/dashboard.css');
+
+@import url('./responsive/guest-responsive.css');
+@import url('./responsive/landing-responsive.css');
+@import url('./responsive/dashboard-responsive.css');
+
+/* Components */
+@import url('./components/status-card.css');
+@import url('./components/modal.css');
+@import url('./components/form.css');
+@import url('./components/button.css');
+@import url('./components/snackbar.css');
+@import url('./components/pagination.css');

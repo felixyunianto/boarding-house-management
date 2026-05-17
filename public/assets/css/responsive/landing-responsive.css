@@ -1,0 +1,91 @@
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .hero-title {
+        max-width: 720px;
+    }
+
+    .hero-description {
+        max-width: 640px;
+    }
+
+    .feature-grid,
+    .workflow-grid,
+    .pricing-grid.two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-large {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .final-cta-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-section,
+    .feature-section,
+    .workflow-section,
+    .pricing-section,
+    .final-cta-section {
+        padding: 64px 0;
+    }
+
+    .hero-title {
+        font-size: 42px;
+        letter-spacing: -1.4px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-secondary {
+        width: 100%;
+    }
+
+    .hero-preview {
+        display: none;
+    }
+
+    .feature-header h2,
+    .workflow-header h2,
+    .pricing-header h2,
+    .final-cta-content h2 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .trust-stats,
+    .trust-logos {
+        grid-template-columns: 1fr;
+    }
+
+    .final-cta-card {
+        padding: 32px;
+        border-radius: 26px;
+    }
+
+    .final-cta-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .final-cta-primary,
+    .final-cta-secondary {
+        width: 100%;
+    }
+}

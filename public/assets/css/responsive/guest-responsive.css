@@ -1,0 +1,270 @@
+@media (max-width: 1024px) {
+    .login-page {
+        padding: 32px 20px;
+    }
+
+    .login-shell {
+        min-height: auto;
+        padding: 32px;
+        justify-content: center;
+        background-position: center;
+    }
+
+    .login-card {
+        max-width: 520px;
+    }
+
+    .register-page {
+        padding: 32px 20px;
+    }
+
+    .register-shell {
+        min-height: auto;
+        padding: 32px;
+        justify-content: center;
+        background:
+            linear-gradient(
+                rgba(248, 250, 255, 0.76),
+                rgba(248, 250, 255, 0.96)
+            ),
+            url("/assets/images/auth/register-illustration.png");
+        background-size: cover;
+        background-position: center;
+    }
+
+    .register-info {
+        display: none;
+    }
+
+    .register-card {
+        max-width: 520px;
+    }
+}
+
+@media (max-width: 768px) {
+    .guest-navbar-wrapper {
+        padding: 0 18px;
+    }
+
+    .guest-brand-content span {
+        display: none;
+    }
+
+    .guest-navbar-menu {
+        gap: 14px;
+    }
+
+    .guest-navbar-menu a:not(.guest-navbar-button) {
+        display: none;
+    }
+
+    .guest-navbar-button {
+        height: 42px;
+        padding: 0 16px;
+        font-size: 14px;
+    }
+
+    .footer {
+        padding: 56px 0 24px;
+    }
+
+    .footer-container {
+        padding: 0 18px;
+    }
+
+    /* TOP */
+
+    .footer-top {
+        display: flex;
+        flex-direction: column;
+
+        gap: 40px;
+
+        padding-bottom: 32px;
+    }
+
+    .footer-brand {
+        max-width: 100%;
+    }
+
+    .footer-brand p {
+        max-width: 320px;
+    }
+
+    /* LINKS */
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 24px;
+    }
+
+    .footer-column {
+        gap: 12px;
+    }
+
+    .footer-column span {
+        margin-bottom: 4px;
+    }
+
+    /* BOTTOM */
+
+    .footer-bottom {
+        padding-top: 24px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 20px;
+    }
+
+    .login-page {
+        padding: 24px 16px;
+    }
+
+    .login-shell {
+        min-height: calc(100vh - 120px);
+        padding: 24px;
+        background:
+            linear-gradient(
+                rgba(248, 250, 255, 0.78),
+                rgba(248, 250, 255, 0.96)
+            ),
+            url("/assets/images/auth/login-illustration.png");
+        background-size: cover;
+        background-position: center;
+    }
+
+    .login-card {
+        max-width: 100%;
+        padding: 32px 24px;
+        border-radius: 18px;
+    }
+
+    .login-brand {
+        margin-bottom: 32px;
+    }
+
+    .login-header h1 {
+        font-size: 34px;
+        letter-spacing: -1px;
+    }
+
+    .login-header p {
+        font-size: 15px;
+    }
+
+    .register-page {
+        padding: 24px 16px;
+    }
+
+    .register-shell {
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    .register-card {
+        padding: 32px 24px;
+        border-radius: 18px;
+    }
+
+    .register-header h1 {
+        font-size: 30px;
+    }
+
+    .register-header p {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 640px) {
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 16px;
+    }
+
+    .login-shell {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .login-card {
+        padding: 28px 20px;
+    }
+
+    .login-brand-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        font-size: 22px;
+    }
+
+    .login-brand h2 {
+        font-size: 20px;
+    }
+
+    .login-brand span {
+        font-size: 12px;
+    }
+
+    .login-header h1 {
+        font-size: 30px;
+    }
+
+    .login-extra {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .auth-input-wrapper,
+    .login-submit {
+        height: 52px;
+    }
+
+    .register-page {
+        padding: 16px;
+    }
+
+    .register-shell {
+        padding: 14px;
+        border-radius: 16px;
+    }
+
+    .register-card {
+        padding: 28px 20px;
+    }
+
+    .register-card-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        font-size: 22px;
+    }
+
+    .register-header {
+        padding-bottom: 22px;
+        margin-bottom: 22px;
+    }
+
+    .register-header h1 {
+        font-size: 28px;
+    }
+
+    .auth-input-wrapper,
+    .register-submit {
+        height: 52px;
+    }
+}

@@ -1,0 +1,59 @@
+.navbar {
+    height: 88px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.navbar-subtitle {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #EEF2FF;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.navbar-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.navbar-role {
+    display: block;
+    font-size: 12px;
+    color: var(--color-text-muted);
+    text-transform: capitalize;
+}

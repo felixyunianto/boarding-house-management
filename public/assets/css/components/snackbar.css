@@ -1,0 +1,66 @@
+.snackbar {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    min-width: 320px;
+    max-width: 420px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 9999;
+    color: white;
+    box-shadow: var(--shadow-lg);
+    animation: snackbarIn 0.25s ease;
+}
+
+.snackbar-success {
+    background: var(--color-success);
+}
+
+.snackbar-error {
+    background: var(--color-danger);
+}
+
+.snackbar i {
+    font-size: 20px;
+}
+
+@keyframes snackbarIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.debug-invitation {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.debug-invitation span {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.debug-invitation a {
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--color-primary);
+}

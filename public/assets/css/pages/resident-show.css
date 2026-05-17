@@ -1,0 +1,197 @@
+.resident-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 14px;
+
+    margin-bottom: 24px;
+}
+
+.resident-profile-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+}
+
+.resident-profile-main {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.resident-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 999px;
+    background: #EEF2FF;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.resident-name-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.resident-name-row h2 {
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.resident-profile-main p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-muted);
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.resident-profile-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 48px;
+}
+
+.resident-profile-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resident-profile-meta span {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.resident-profile-meta strong {
+    font-size: 15px;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+.resident-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.resident-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+.resident-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.resident-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #EEF2FF;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.resident-card-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.resident-room-content {
+    display: flex;
+    gap: 24px;
+}
+
+.resident-room-number {
+    min-width: 120px;
+    height: 140px;
+    border-radius: 18px;
+    background: #F8FAFC;
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.resident-room-number strong {
+    font-size: 42px;
+    line-height: 1;
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+.resident-room-number span {
+    margin-top: 12px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.resident-info-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.resident-info-list div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resident-info-list span {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.resident-info-list strong {
+    font-size: 15px;
+    color: var(--color-text);
+    font-weight: 700;
+}
+
+@media screen and (max-width: 1200px) {
+
+    .resident-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resident-profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .resident-profile-meta {
+        width: 100%;
+    }
+
+}

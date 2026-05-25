@@ -1,0 +1,104 @@
+.bill-detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.bill-detail-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.bill-detail-label {
+    display: block;
+    font-size: 14px;
+    color: var(--color-text-muted);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.bill-detail-card h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+.bill-detail-card p {
+    color: var(--color-text-muted);
+    font-size: 15px;
+}
+
+.bill-detail-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    gap: 24px;
+}
+
+.bill-info-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+.bill-info-card.main {
+    grid-row: span 2;
+}
+
+.bill-info-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 24px;
+}
+
+.bill-info-list {
+    display: grid;
+    gap: 22px;
+}
+
+.bill-info-list div,
+.bill-info-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.bill-info-list span,
+.bill-info-card span {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.bill-info-list strong,
+.bill-info-card strong {
+    font-size: 18px;
+    color: var(--color-text);
+    font-weight: 800;
+}
+
+.bill-info-list small,
+.bill-info-card p {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+}
+
+.bill-info-card.amount strong {
+    font-size: 32px;
+    color: var(--color-primary);
+}

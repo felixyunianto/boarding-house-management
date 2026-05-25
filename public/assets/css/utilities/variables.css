@@ -29,6 +29,7 @@
 
     /* SIDEBAR */
     --sidebar-width: 280px;
+    --sidebar-width-collapse: 88px;
 
     /* BORDER RADIUS */
     --radius-sm: 8px;

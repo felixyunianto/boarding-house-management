@@ -20,7 +20,12 @@
 
 /* Tenant Owner */
 @import url('./pages/room.css');
+@import url('./pages/room-show.css');
 @import url('./pages/dashboard.css');
+@import url('./pages/bills.scss');
+@import url('./pages/bill-show.css');
+@import url('./pages/settings.css');
+@import url('./pages/reports.css');
 
 @import url('./responsive/guest-responsive.css');
 @import url('./responsive/landing-responsive.css');

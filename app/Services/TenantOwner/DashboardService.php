@@ -19,4 +19,9 @@ class DashboardService
     {
         return $this->dashboardRepository->getLatestResidents();
     }
+
+    public function getActivities(): array
+    {
+        return $this->dashboardRepository->getActivities();
+    }
 }

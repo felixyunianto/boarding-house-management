@@ -10,6 +10,7 @@
     margin-left: var(--sidebar-width);
     display: flex;
     flex-direction: column;
+    transition: margin-left .25s ease;
 }
 
 .dashboard-content {
@@ -23,4 +24,8 @@
     color: var(--color-text-muted);
     font-size: 14px;
     background: var(--color-surface);
+}
+
+body.sidebar-collapsed .dashboard-main {
+    margin-left: var(--sidebar-width-collapse);
 }

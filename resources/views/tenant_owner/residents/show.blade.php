@@ -324,41 +324,76 @@ Informasi lengkap data penghuni.
 <!-- Inactive Modal -->
 @if ($resident->user->status !== 'inactive')
     <x-modal
-        id="inactiveResidentModal"
-        title="Nonaktifkan Penghuni"
-        size="sm"
-        secondaryText="Cancel"
-        secondaryOnclick="closeModal('inactiveResidentModal')"
-        primaryText="Nonaktifkan"
-        primaryOnclick="submitInactiveResidentForm()">
+    id="inactiveResidentModal"
+    title="Checkout Penghuni"
+    size="sm"
+    secondaryText="Cancel"
+    secondaryOnclick="closeModal('inactiveResidentModal')"
+    primaryText="Checkout"
+    primaryOnclick="submitInactiveResidentForm()">
 
-        <form
-            id="inactiveResidentForm"
-            method="POST"
-            action="{{ route('tenant-owner.residents.destroy', [
-                'tenant' => request()->route('tenant'),
-                'resident' => $resident->id
-            ]) }}">
+    <form
+        id="inactiveResidentForm"
+        method="POST"
+        action="{{ route('tenant-owner.residents.destroy', [
+            'tenant' => request()->route('tenant'),
+            'resident' => $resident->id
+        ]) }}">
 
-            @csrf
-            @method('DELETE')
+        @csrf
+        @method('DELETE')
 
-            <p class="modal-confirm-text">
-                Apakah Anda yakin ingin menonaktifkan penghuni
-                <strong>{{ $resident->user->name }}</strong>?
-            </p>
+        <p class="modal-confirm-text">
+            Checkout penghuni
+            <strong>{{ $resident->user->name }}</strong> dari kamar
+            <strong>{{ $resident->room->name ?? '-' }}</strong>?
+        </p>
 
-            <p class="modal-confirm-muted">
-                Penghuni akan dinonaktifkan, kamar akan menjadi kosong, dan tanggal checkout akan diisi otomatis.
-            </p>
-        </form>
+        <div class="form-group">
+            <label for="check_out">Tanggal Checkout</label>
 
-    </x-modal>
-    <script>
-        function submitInactiveResidentForm() {
-            document.getElementById('inactiveResidentForm').submit();
-        }
-    </script>
+            <div class="input-wrapper @error('check_out') input-error @enderror">
+                <i class="mdi mdi-calendar-month-outline"></i>
+
+                <input
+                    type="date"
+                    id="check_out"
+                    name="check_out"
+                    value="{{ old('check_out', now()->format('Y-m-d')) }}">
+            </div>
+
+            @error('check_out')
+                <span class="text-error">{{ $message }}</span>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="checkout_note">Catatan Checkout</label>
+
+            <div class="input-wrapper textarea-wrapper @error('checkout_note') input-error @enderror">
+                <textarea
+                    id="checkout_note"
+                    name="checkout_note"
+                    placeholder="Contoh: Penghuni pindah kos / kontrak selesai">{{ old('checkout_note') }}</textarea>
+            </div>
+
+            @error('checkout_note')
+                <span class="text-error">{{ $message }}</span>
+            @enderror
+        </div>
+
+        <p class="modal-confirm-muted">
+            Kamar akan berubah menjadi kosong dan penghuni tidak bisa login kembali.
+        </p>
+    </form>
+
+</x-modal>
+
+<script>
+    function submitInactiveResidentForm() {
+        document.getElementById('inactiveResidentForm').submit();
+    }
+</script>
 @endif
 
 <!-- Reactive Modal -->
@@ -462,6 +497,17 @@ Informasi lengkap data penghuni.
         openModal('editResidentModal');
     });
 </script>
+@endif
+
+@if (
+    $errors->has('check_out') ||
+    $errors->has('checkout_note')
+)
+    <script>
+        window.addEventListener('load', () => {
+            openModal('inactiveResidentModal');
+        });
+    </script>
 @endif
 
 @endsection

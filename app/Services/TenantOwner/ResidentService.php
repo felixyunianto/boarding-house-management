@@ -125,13 +125,14 @@ class ResidentService
         ]);
     }
 
-    public function inactive(int $id): void
+    public function inactive(int $id, array $data): void
     {
         $resident = $this->residentRepository->findAssignment($id);
 
         $this->residentRepository->updateRoomUser($resident->id, [
             'status' => 'inactive',
-            'check_out' => now()->toDateString(),
+            'check_out' => $data['check_out'],
+            'checkout_note' => $data['checkout_note'] ?? null,
         ]);
 
         $this->residentRepository->updateUser($resident->user_id, [

@@ -13,20 +13,22 @@ return new class extends Migration
     {
         Schema::create('bills', function (Blueprint $table) {
             $table->id();
-
+            $table->foreignId('room_id')->constrained('rooms')->cascadeOnDelete();
             $table->unsignedBigInteger('user_id');
-
-            $table->decimal('amount', 12, 2);
-
-            $table->date('bill_date');
-
+            $table->string('invoice_number')->unique();
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->date('period_start');
+            $table->date('period_end');
+            $table->bigInteger('amount');
             $table->date('due_date');
-
             $table->enum('status', [
                 'unpaid',
-                'paid'
+                'paid',
+                'overdue',
+                'cancelled'
             ])->default('unpaid');
-
+            $table->timestamp('paid_at')->nullable();
             $table->timestamps();
         });
     }

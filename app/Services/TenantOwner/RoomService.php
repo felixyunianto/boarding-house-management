@@ -62,4 +62,9 @@ class RoomService
 
         $this->roomRepository->inactive($id);
     }
+
+    public function findWithHistory(int $id)
+    {
+        return $this->roomRepository->findWithHistory($id);
+    }
 }

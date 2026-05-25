@@ -1,0 +1,144 @@
+.report-revenue-card {
+    margin-bottom: 24px;
+}
+
+.report-revenue-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.report-revenue-header h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+.report-revenue-header p {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.report-revenue-total {
+    margin-bottom: 36px;
+}
+
+.report-revenue-total strong {
+    display: block;
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 10px;
+}
+
+.report-revenue-total span {
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+.report-bar-chart {
+    height: 250px;
+    display: grid;
+    grid-template-columns: repeat(var(--chart-count), 1fr);
+    align-items: end;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+
+.report-bar-item {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 14px;
+}
+
+.report-bar {
+    flex: 1;
+    display: flex;
+    align-items: end;
+}
+
+.report-bar span {
+    width: 100%;
+    height: var(--bar-height);
+    display: block;
+    background: #dbeafe;
+    border-radius: 10px 10px 0 0;
+    transition: var(--transition);
+}
+
+.report-bar span.active {
+    background: var(--color-primary);
+}
+
+.report-bar.expense span {
+    background-color: var(--color-danger-bg);
+}
+
+.report-bar.expense span.active {
+    background-color: var(--color-danger);
+}
+
+.report-bar-item small {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--color-text-muted);
+}
+
+.report-bar-item small.active {
+    color: var(--color-text);
+}
+
+.report-revenue-note {
+    border-top: 1px solid var(--color-border);
+    padding-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.dashboard-avatar.success {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+}
+
+.dashboard-avatar.danger {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.report-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+@media screen and (max-width: 1024px) {
+    .report-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .report-revenue-header {
+        flex-direction: column;
+    }
+
+    .report-bar-chart {
+        gap: 6px;
+        overflow-x: auto;
+    }
+
+    .report-revenue-total strong {
+        font-size: 32px;
+    }
+}

@@ -22,15 +22,13 @@ return new class extends Migration
              * REFER KE main_db.users.id
              */
             $table->unsignedBigInteger('user_id');
-
             $table->date('check_in')->nullable();
             $table->date('check_out')->nullable();
-
+            $table->text('checkout_note')->nullable();
             $table->enum('status', [
                 'active',
                 'inactive'
             ])->default('active');
-
             $table->timestamps();
         });
     }

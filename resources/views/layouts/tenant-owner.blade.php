@@ -42,7 +42,7 @@
 
     <script src="{{ asset('assets/js/modal.js') }}"></script>
     <script src="{{ asset('assets/js/currency.js') }}"></script>
-
+    <script src="{{ asset('assets/js/sidebar.js') }}"></script>
 </body>
 
 </html>

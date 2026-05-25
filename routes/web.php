@@ -19,10 +19,13 @@ use App\Http\Controllers\Owner\TenantController;
 /** Tenant Owner */
 
 use App\Http\Controllers\TenantOwner\DashboardController as TenantOwnerDashboardController;
+use App\Http\Controllers\TenantOwner\ExpenseController;
+use App\Http\Controllers\TenantOwner\PaymentController;
 use App\Http\Controllers\TenantOwner\ResidentController;
 use App\Http\Controllers\TenantOwner\RoomController;
-use App\Mail\TestMail;
-use Illuminate\Support\Facades\Mail;
+use App\Http\Controllers\TenantOwner\BillController;
+use App\Http\Controllers\TenantOwner\ReportController;
+use App\Http\Controllers\TenantOwner\SettingController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 
@@ -38,7 +41,7 @@ Route::middleware('guest')->group(function () {
 });
 
 
-Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 
 /** ==================== 
@@ -73,20 +76,28 @@ Route::domain('example.test')
 Route::domain('{tenant}.example.test')->middleware(['auth', 'tenant'])->group(function () {
     Route::prefix('owner')->middleware('role:owner')->group(function () {
         Route::get('/dashboard', [TenantOwnerDashboardController::class, 'index'])->name('tenant-owner.dashboard');
+
         Route::resource('/rooms', RoomController::class)->names('tenant-owner.rooms');
+
         Route::resource('/residents', ResidentController::class)->names('tenant-owner.residents');
         Route::post('/residents/{resident}/reactivate', [ResidentController::class, 'reactivate'])->name('tenant-owner.residents.reactivate');
+
+        Route::resource('/bills', BillController::class)->names('tenant-owner.bills');
+        Route::patch('/bills/{bill}/mark-paid', [BillController::class, 'markPaid'])->name('tenant-owner.bills.mark-paid');
+        Route::patch('/bills/{bill}/cancel', [BillController::class, 'cancel'])->name('tenant-owner.bills.cancel');
+
+        Route::resource('/payments', PaymentController::class)->only(['index', 'show'])->names('tenant-owner.payments');
+
+        Route::get('/settings', [SettingController::class, 'index'])->name('tenant-owner.settings.index');
+        Route::put('/settings', [SettingController::class, 'update'])->name('tenant-owner.settings.update');
+
+        Route::resource('/expenses', ExpenseController::class)->names('tenant-owner.expenses');
+
+        Route::get('/reports', [ReportController::class, 'index'])->name('tenant-owner.reports.index');
     });
 
     // Route::middleware('role:tenant')
     //     ->get('/tenant/dashboard', function () {
     //         return view('tenant.dashboard.dashboard');
     //     });
-});
-
-
-Route::get('/test-email', function () {
-    Mail::to('felixyunianto@gmail.com')
-        ->send(new TestMail());
-    return 'Email sent';
 });

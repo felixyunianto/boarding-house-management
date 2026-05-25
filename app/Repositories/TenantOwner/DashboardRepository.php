@@ -2,6 +2,8 @@
 
 namespace App\Repositories\TenantOwner;
 
+use App\Models\Tenant\Bill;
+use App\Models\Tenant\Payment;
 use App\Models\Tenant\Room;
 use App\Models\Tenant\RoomUser;
 use App\Models\User;
@@ -10,27 +12,46 @@ class DashboardRepository
 {
     public function getStats(): array
     {
-        $totalRooms = Room::where('status', '!=', 'inactive')->count();
-        $occupiedRooms = Room::where('status', 'occupied')->count();
-        $availableRooms = Room::where('status', 'available')->count();
+        $totalRooms = Room::query()->where('status', '!=', 'inactive')->count();
+        $occupiedRooms = Room::query()->where('status', 'occupied')->count();
+        $availableRooms = Room::query()->where('status', 'available')->count();
+        $activeResidentIds = RoomUser::query()->where('status', 'active')->pluck('user_id')->unique()->toArray();
+        $activeResidents = User::query()->whereIn('id', $activeResidentIds)->where('status', 'active')->count();
 
-        $activeResidentIds = RoomUser::where('status', 'active')
-            ->pluck('user_id')
-            ->unique()
-            ->toArray();
 
-        $activeResidents = User::whereIn('id', $activeResidentIds)
-            ->where('status', 'active')
-            ->count();
+        $monthlyRevenue = Payment::query()->where('status', 'paid')->whereMonth('paid_at', now()->month)->whereYear('paid_at', now()->year)->sum('amount');
+        $unpaidAmount = Bill::query()->where('status', 'unpaid')->sum('amount');
+        $overdueAmount = Bill::query()->where('status', 'overdue')->sum('amount');
+        $paidBills = Bill::query()->where('status', 'paid')->count();
+
+        $pendingResidents = User::query()->whereIn('id', $activeResidentIds)->where('status', 'pending')->count();
 
         return [
+            /**
+             * ROOMS
+             */
             'total_rooms' => $totalRooms,
             'occupied_rooms' => $occupiedRooms,
             'available_rooms' => $availableRooms,
+            /**
+             * RESIDENTS
+             */
             'active_residents' => $activeResidents,
+            /**
+             * OCCUPANCY
+             */
             'occupancy_rate' => $totalRooms > 0
                 ? round(($occupiedRooms / $totalRooms) * 100)
                 : 0,
+
+            /**
+             * REVENUE
+             */
+            'monthly_revenue' => $monthlyRevenue,
+            'unpaid_amount' => $unpaidAmount,
+            'overdue_amount' => $overdueAmount,
+            'paid_bills' => $paidBills,
+            'pending_residents' => $pendingResidents
         ];
     }
 
@@ -54,5 +75,48 @@ class DashboardRepository
 
             return $resident;
         });
+    }
+
+    public function getActivities(): array
+    {
+        $activities = [];
+
+        /**
+         * PAYMENT ACTIVITIES
+         */
+        $payments = Payment::query()->with('bill')->latest()->take(5)->get();
+
+        foreach ($payments as $payment) {
+            $activities[] = [
+                'icon' => 'mdi-cash-check',
+                'title' => 'Pembayaran diterima',
+                'description' => sprintf(
+                    '%s - Rp %s',
+                    $payment->bill->invoice_number ?? '-',
+                    number_format($payment->amount, 0, ',', '.')
+                ),
+                'time' => $payment->created_at->diffForHumans(),
+            ];
+        }
+
+        /**
+         * BILL ACTIVITIES
+         */
+        $bills = Bill::query()->latest()->take(5)->get();
+
+        foreach ($bills as $bill) {
+            $activities[] = [
+                'icon' => 'mdi-receipt-text-outline',
+                'title' => 'Tagihan dibuat',
+                'description' => sprintf(
+                    '%s - Rp %s',
+                    $bill->invoice_number,
+                    number_format($bill->amount, 0, ',', '.')
+                ),
+                'time' => $bill->created_at->diffForHumans(),
+            ];
+        }
+
+        return collect($activities)->sortByDesc('time')->take(10)->values()->toArray();
     }
 }

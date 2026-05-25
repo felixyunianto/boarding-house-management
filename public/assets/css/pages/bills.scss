@@ -1,0 +1,29 @@
+.bill-amount {
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.bill-due-date {
+    color: var(--color-danger);
+    font-weight: 700;
+}
+
+.bill-period {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.bill-room-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 260px;
+    color: var(--color-text-muted);
+}
+
+.bill-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

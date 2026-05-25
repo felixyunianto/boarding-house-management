@@ -50,7 +50,7 @@ class RoomController extends Controller
 
     public function show(string $_, int $room, RoomService $roomService)
     {
-        $room = $roomService->find($room);
+        $room = $roomService->findWithHistory($room);
 
         return view('tenant_owner.rooms.show', compact('room'));
     }

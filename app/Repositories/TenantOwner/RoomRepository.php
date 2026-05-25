@@ -3,6 +3,7 @@
 namespace App\Repositories\TenantOwner;
 
 use App\Models\Tenant\Room;
+use App\Models\Tenant\RoomUser;
 use App\Models\User;
 
 class RoomRepository
@@ -87,5 +88,30 @@ class RoomRepository
         $room->update([
             'status' => 'inactive',
         ]);
+    }
+
+    public function findWithHistory(int $id)
+    {
+        $room = Room::findOrFail($id);
+
+        $histories = RoomUser::query()
+            ->where('room_id', $room->id)
+            ->latest('check_in')
+            ->get();
+
+        $users = User::query()
+            ->whereIn('id', $histories->pluck('user_id')->unique())
+            ->get()
+            ->keyBy('id');
+
+        $histories->transform(function ($history) use ($users) {
+            $history->user = $users->get($history->user_id);
+
+            return $history;
+        });
+
+        $room->histories = $histories;
+
+        return $room;
     }
 }

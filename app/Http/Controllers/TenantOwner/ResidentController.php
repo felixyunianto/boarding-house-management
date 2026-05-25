@@ -117,22 +117,36 @@ class ResidentController extends Controller
     }
 
     public function destroy(
+        Request $request,
         string $tenant,
         int $resident,
         ResidentService $residentService
     ) {
+        $request->validate([
+            'check_out' => ['required', 'date'],
+            'checkout_note' => ['nullable', 'string', 'max:1000'],
+        ]);
+
         try {
-            $residentService->inactive($resident);
+            $residentService->inactive(
+                id: $resident,
+                data: $request->only([
+                    'check_out',
+                    'checkout_note',
+                ])
+            );
 
             return redirect()
                 ->route('tenant-owner.residents.index', [
                     'tenant' => $tenant,
                 ])
-                ->with('success', 'Penghuni berhasil dinonaktifkan');
+                ->with('success', 'Penghuni berhasil checkout');
         } catch (Throwable $e) {
             report($e);
 
-            return back()->with('error', 'Penghuni gagal dinonaktifkan');
+            return back()
+                ->withInput()
+                ->with('error', 'Checkout penghuni gagal');
         }
     }
 

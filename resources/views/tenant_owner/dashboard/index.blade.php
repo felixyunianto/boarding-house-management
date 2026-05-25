@@ -1,7 +1,11 @@
 @extends('layouts.tenant-owner')
 
 @section('content')
+
 <div class="stat-grid">
+    <x-status-card icon="mdi-cash-multiple" label="Pemasukan Bulan Ini" value="Rp {{ number_format($stats['monthly_revenue'] ?? 0, 0, ',', '.') }}" description="Pembayaran bulan ini" color="success" />
+    <x-status-card icon="mdi-receipt-clock-outline" label="Belum Dibayar" value="Rp {{ number_format($stats['unpaid_amount'] ?? 0, 0, ',', '.') }}" description="Total tagihan unpaid" color="warning" />
+    <x-status-card icon="mdi-alert-circle-outline" label="Terlambat" value="Rp {{ number_format($stats['overdue_amount'] ?? 0, 0, ',', '.') }}" description="Total tagihan overdue" color="danger" />
     <x-status-card icon="mdi-door" label="Total Kamar" value="{{ $stats['total_rooms'] ?? 0 }}" description="Semua kamar terdaftar" />
     <x-status-card icon="mdi-bed" label="Kamar Terisi" value="{{ $stats['occupied_rooms'] ?? 0 }}" description="Sedang ditempati" color="success" />
     <x-status-card icon="mdi-bed-empty" label="Kamar Kosong" value="{{ $stats['available_rooms'] ?? 0 }}" description="Belum ditempati" color="warning" />
@@ -18,26 +22,28 @@
 
         <div class="dashboard-list">
             @forelse ($latestResidents as $resident)
-            <div class="dashboard-list-item">
-                <div class="dashboard-avatar">
-                    {{ strtoupper(substr($resident->user->name ?? 'U', 0, 1)) }}
+                <div class="dashboard-list-item">
+                    <div class="dashboard-avatar">
+                        {{ strtoupper(substr($resident->user->name ?? 'U', 0, 1)) }}
+                    </div>
+
+                    <div class="dashboard-list-content">
+                        <strong>{{ $resident->user->name ?? '-' }}</strong>
+                        <span>{{ $resident->user->email ?? '-' }}</span>
+                    </div>
+
+                    <span class="badge {{ $resident->user->status === 'active' ? 'success' : 'warning' }}">
+                        {{ $resident->user->status === 'active' ? 'Aktif' : 'Pending' }}
+                    </span>
+
+                    <span class="dashboard-room">
+                        Kamar {{ $resident->room->name ?? '-' }}
+                    </span>
                 </div>
-
-                <div class="dashboard-list-content">
-                    <strong>{{ $resident->user->name ?? '-' }}</strong>
-                    <span>{{ $resident->user->email ?? '-' }}</span>
-                </div>
-
-                <span class="badge {{ $resident->user->status === 'active' ? 'success' : 'warning' }}">
-                    {{ $resident->user->status === 'active' ? 'Aktif' : 'Pending' }}
-                </span>
-
-                <span class="dashboard-room">
-                    Kamar {{ $resident->room->name ?? '-' }}
-                </span>
-            </div>
             @empty
-            <div class="dashboard-empty">Belum ada penghuni terbaru.</div>
+                <div class="dashboard-empty">
+                    Belum ada penghuni terbaru.
+                </div>
             @endforelse
         </div>
     </div>
@@ -45,25 +51,27 @@
     <div class="dashboard-card">
         <div class="dashboard-card-header">
             <h3>Aktivitas Terbaru</h3>
-            <a href="#">Lihat semua</a>
+            <!-- <a href="#">Lihat semua</a> -->
         </div>
 
         <div class="dashboard-timeline">
             @forelse ($activities ?? [] as $activity)
-            <div class="dashboard-timeline-item">
-                <div class="dashboard-timeline-icon">
-                    <i class="mdi {{ $activity['icon'] }}"></i>
-                </div>
+                <div class="dashboard-timeline-item">
+                    <div class="dashboard-timeline-icon">
+                        <i class="mdi {{ $activity['icon'] }}"></i>
+                    </div>
 
-                <div>
-                    <strong>{{ $activity['title'] }}</strong>
-                    <span>{{ $activity['description'] }}</span>
-                </div>
+                    <div>
+                        <strong>{{ $activity['title'] }}</strong>
+                        <span>{{ $activity['description'] }}</span>
+                    </div>
 
-                <small>{{ $activity['time'] }}</small>
-            </div>
+                    <small>{{ $activity['time'] }}</small>
+                </div>
             @empty
-            <div class="dashboard-empty">Belum ada aktivitas terbaru.</div>
+                <div class="dashboard-empty">
+                    Belum ada aktivitas terbaru.
+                </div>
             @endforelse
         </div>
     </div>
@@ -92,4 +100,5 @@
         </div>
     </div>
 </div>
+
 @endsection

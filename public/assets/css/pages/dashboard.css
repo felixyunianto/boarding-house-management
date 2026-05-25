@@ -90,6 +90,16 @@
     font-weight: 800;
 }
 
+.dashboard-avatar.danger {
+    background-color: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.dashboard-avatar.success {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+
 .dashboard-list-content {
     flex: 1;
     display: flex;

@@ -74,6 +74,7 @@ Informasi lengkap kamar dan status hunian.
             Belum ditempati
         </p>
     </div>
+
     <div class="room-detail-card">
         <span>
             Dibuat Pada
@@ -84,6 +85,61 @@ Informasi lengkap kamar dan status hunian.
         <p>
             Data kamar dibuat
         </p>
+    </div>
+</div>
+
+<!-- ROOM HISTORY -->
+<div class="room-history-card">
+    <div class="room-history-header">
+        <h3>Riwayat Penghuni</h3>
+        <p>Daftar penghuni yang pernah menempati kamar ini.</p>
+    </div>
+
+    <div class="room-history-list">
+        @forelse ($room->histories as $history)
+        <div class="room-history-item">
+
+            <div class="room-history-user">
+                <div class="kost-icon">
+                    {{ strtoupper(substr($history->user->name ?? 'U', 0, 1)) }}
+                </div>
+
+                <div>
+                    <strong>{{ $history->user->name ?? '-' }}</strong>
+                    <span>{{ $history->user->email ?? '-' }}</span>
+                </div>
+            </div>
+
+            <div class="room-history-meta">
+                <div>
+                    <span>Check-in</span>
+                    <strong>{{ $history->check_in?->format('d M Y') ?? '-' }}</strong>
+                </div>
+
+                <div>
+                    <span>Check-out</span>
+                    <strong>{{ $history->check_out?->format('d M Y') ?? '-' }}</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <span class="badge {{ $history->status === 'active' ? 'success' : 'danger' }}">
+                        {{ $history->status === 'active' ? 'Aktif' : 'Selesai' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        @if ($history->checkout_note)
+        <div class="room-history-note">
+            {{ $history->checkout_note }}
+        </div>
+        @endif
+        @empty
+        <div class="dashboard-empty">
+            Belum ada riwayat penghuni.
+        </div>
+        @endforelse
     </div>
 </div>
 
@@ -239,10 +295,10 @@ Informasi lengkap kamar dan status hunian.
 </script>
 
 @if (
-$errors->updateRoom->has('name') ||
-$errors->updateRoom->has('price') ||
-$errors->updateRoom->has('status') ||
-$errors->updateRoom->has('description')
+    $errors->updateRoom->has('name') ||
+    $errors->updateRoom->has('price') ||
+    $errors->updateRoom->has('status') ||
+    $errors->updateRoom->has('description')
 )
 
 <script>

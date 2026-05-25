@@ -6,13 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 
 class Tenant extends Model
 {
+    protected $connection = 'mysql';
+    
     protected $fillable = [
-        'owner_id',
         'name',
-        'subdomain',
-        'database_name',
-        'status',
-        'address'
+        'address',
+        'billing_generate_day',
+        'billing_due_day',
+        'bank_name',
+        'bank_account_name',
+        'bank_account_number',
     ];
 
     public function owner()

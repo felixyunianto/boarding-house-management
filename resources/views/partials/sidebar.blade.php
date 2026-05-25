@@ -1,11 +1,23 @@
 @php
-    $menus = config("sidebar.$sidebar", []);
+$menus = config("sidebar.$sidebar", []);
 @endphp
 
 <aside class="sidebar">
+    <button
+        type="button"
+        class="sidebar-toggle"
+        id="sidebar-toggle"
+        onclick="toggleSidebar()">
+
+        <i class="mdi mdi-chevron-left"></i>
+
+    </button>
+
     <div class="sidebar-brand">
         <div class="brand-icon">
-            <i class="mdi mdi-home-city"></i>
+            <img
+                src="{{ asset('assets/images/logo.png') }}"
+                alt="JagaKost Logo">
         </div>
 
         <div>
@@ -16,22 +28,22 @@
 
     <ul class="sidebar-menu">
         @foreach ($menus as $menu)
-            @php
-                $isTenantRoute = $menu['tenant_route'] ?? false;
+        @php
+        $isTenantRoute = $menu['tenant_route'] ?? false;
 
-                $url = $isTenantRoute
-                    ? route($menu['route'], ['tenant' => request()->route('tenant')])
-                    : route($menu['route']);
+        $url = $isTenantRoute
+        ? route($menu['route'], ['tenant' => request()->route('tenant')])
+        : route($menu['route']);
 
-                $isActive = request()->routeIs($menu['active'] ?? $menu['route']);
-            @endphp
+        $isActive = request()->routeIs($menu['active'] ?? $menu['route']);
+        @endphp
 
-            <li>
-                <a href="{{ $url }}" class="sidebar-link {{ $isActive ? 'active' : '' }}">
-                    <i class="mdi {{ $menu['icon'] }}"></i>
-                    <span>{{ $menu['label'] }}</span>
-                </a>
-            </li>
+        <li>
+            <a href="{{ $url }}" class="sidebar-link {{ $isActive ? 'active' : '' }}">
+                <i class="mdi {{ $menu['icon'] }}"></i>
+                <span>{{ $menu['label'] }}</span>
+            </a>
+        </li>
         @endforeach
     </ul>
 

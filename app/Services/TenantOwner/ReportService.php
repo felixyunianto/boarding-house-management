@@ -29,4 +29,16 @@ class ReportService
     {
         return $this->reportRepository->getExpenseChart($range);
     }
+
+    public function getFinancialReport(): array
+    {
+        $month = now()->month;
+        $year = now()->year;
+
+        return [
+            'stats' => $this->reportRepository->getSummary($month, $year),
+            'payments' => $this->reportRepository->getLatestPayments(20),
+            'expenses' => $this->reportRepository->getLatestExpenses(20),
+        ];
+    }
 }

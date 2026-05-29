@@ -140,4 +140,22 @@ class ReportRepository
 
         return $months;
     }
+
+    public function getLatestPayments(int $limit = 20)
+    {
+        return Payment::query()
+            ->with('bill.room')
+            ->where('status', 'paid')
+            ->latest('paid_at')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function getLatestExpenses(int $limit = 20)
+    {
+        return Expense::query()
+            ->latest('expense_date')
+            ->limit($limit)
+            ->get();
+    }
 }

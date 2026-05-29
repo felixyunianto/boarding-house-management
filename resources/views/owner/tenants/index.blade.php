@@ -13,20 +13,20 @@ Kelola semua kost/apart yang Anda miliki.
     <x-status-card
         icon="mdi-office-building"
         label="Total Kost"
-        value="5"
+        value="5 (hardcode)"
         description="Semua kost/apart Anda" />
 
     <x-status-card
         icon="mdi-bed"
         label="Total Kamar"
-        value="87"
+        value="87 (hardcode)"
         description="Semua kamar terdaftar"
         color="success" />
 
     <x-status-card
         icon="mdi-check-circle-outline"
         label="Kost Aktif"
-        value="4"
+        value="4 (hardcode)"
         description="Sedang berjalan"
         color="warning" />
 <!-- 

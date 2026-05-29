@@ -1,5 +1,5 @@
 <footer class="dashboard-footer">
     <span>
-        © {{ date('Y') }} JagaKost. All rights reserved.
+        © {{ date('Y') }} JagaCost. All rights reserved.
     </span>
 </footer>

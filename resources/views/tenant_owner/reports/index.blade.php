@@ -10,6 +10,37 @@ Laporan keuangan dan analisis bisnis kos.
 
 @section('content')
 
+<div class="report-actions">
+    <a
+        href="{{ route('tenant-owner.reports.export.excel', [
+                'tenant' => request()->route('tenant')
+            ]) }}"
+        class="report-export-btn excel">
+
+        <i class="mdi mdi-microsoft-excel"></i>
+
+        <span>
+            Export Excel
+        </span>
+
+    </a>
+
+    <a
+        href="{{ route('tenant-owner.reports.export.pdf', [
+                'tenant' => request()->route('tenant')
+            ])}}"
+        class="report-export-btn">
+
+        <i class="mdi mdi-file-pdf-box"></i>
+
+        <span>
+            Export PDF
+        </span>
+
+    </a>
+
+</div>
+
 <div class="stat-grid">
     <x-status-card icon="mdi-cash-plus" label="Pemasukan" value="Rp {{ number_format($summary['revenue'] ?? 0, 0, ',', '.') }}" description="Total pemasukan" color="success" />
 

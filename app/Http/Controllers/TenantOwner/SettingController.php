@@ -24,36 +24,36 @@ class SettingController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'address' => ['nullable', 'string', 'max:255'],
-            'billing_generate_day' => [
-                'required',
-                'integer',
-                'min:1',
-                'max:31',
-            ],
+            // 'billing_generate_day' => [
+            //     'required',
+            //     'integer',
+            //     'min:1',
+            //     'max:31',
+            // ],
 
-            'billing_due_day' => [
-                'required',
-                'integer',
-                'min:1',
-                'max:31',
-            ],
-            'bank_name' => [
-                'nullable',
-                'string',
-                'max:100',
-            ],
+            // 'billing_due_day' => [
+            //     'required',
+            //     'integer',
+            //     'min:1',
+            //     'max:31',
+            // ],
+            // 'bank_name' => [
+            //     'nullable',
+            //     'string',
+            //     'max:100',
+            // ],
 
-            'bank_account_name' => [
-                'nullable',
-                'string',
-                'max:100',
-            ],
+            // 'bank_account_name' => [
+            //     'nullable',
+            //     'string',
+            //     'max:100',
+            // ],
 
-            'bank_account_number' => [
-                'nullable',
-                'string',
-                'max:50',
-            ],
+            // 'bank_account_number' => [
+            //     'nullable',
+            //     'string',
+            //     'max:50',
+            // ],
         ]);
 
         try {

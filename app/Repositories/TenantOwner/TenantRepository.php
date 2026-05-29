@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Repositories;
+namespace App\Repositories\TenantOwner;
 
 use App\Models\Tenant;
 use Illuminate\Contracts\Pagination\Paginator;
@@ -9,9 +9,11 @@ class TenantRepository
 {
     public function paginateByOwner(
         int $ownerId,
-        int $perPage = 10
+        int $perPage = 10,
+        ?string $search = null
     ): Paginator {
         return Tenant::where('owner_id', $ownerId)
+            ->when($search, fn($query) => $query->where('name', 'like', "%{$search}%"))
             ->latest()
             ->simplePaginate($perPage);
     }

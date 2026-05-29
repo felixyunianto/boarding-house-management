@@ -88,9 +88,6 @@ Informasi lengkap pembayaran penghuni.
         <strong>
             Rp {{ number_format($payment->amount, 0, ',', '.') }}
         </strong>
-        <p>
-            {{$payment->notes?? 'Tidak ada catatan pembayaran.'}}
-        </p>
 
     </div>
 

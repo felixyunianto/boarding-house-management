@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'JagaKost - Manajemen Kost Modern')
+@section('title', 'JagaCost - Manajemen Kost Modern')
 
 @section('content')
 <div class="landing-page">
@@ -273,7 +273,7 @@
     </section>
 
     <!-- Pricing -->
-    <section id="pricing" class="pricing-section">
+    <!-- <section id="pricing" class="pricing-section">
         <div class="pricing-container">
 
             <div class="pricing-header">
@@ -391,7 +391,7 @@
             </div>
 
         </div>
-    </section>
+    </section> -->
 
     <!-- Final CTA -->
     <section class="final-cta-section">

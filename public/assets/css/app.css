@@ -15,8 +15,13 @@
 @import url('./pages/invitation.css');
 @import url('./pages/resident-show.css');
 
+/* Admin */
+@import url('./pages/admin-dashboard.css');
+@import url('./pages/admin-owner.css');
+
 /* Owner */
 @import url('./pages/tenants.css');
+@import url('./pages/owner-dashboard.css');
 
 /* Tenant Owner */
 @import url('./pages/room.css');
@@ -26,6 +31,13 @@
 @import url('./pages/bill-show.css');
 @import url('./pages/settings.css');
 @import url('./pages/reports.css');
+
+/* Tenant */
+@import url('./pages/tenant-dashboard.css');
+@import url('./pages/tenant-payments.css');
+@import url('./pages/tenant-bills.css');
+@import url('./pages/tenant-profile.css');
+
 
 @import url('./responsive/guest-responsive.css');
 @import url('./responsive/landing-responsive.css');

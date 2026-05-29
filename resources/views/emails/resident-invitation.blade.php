@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Aktivasi Akun JagaKost</title>
+    <title>Aktivasi Akun JagaCost</title>
 </head>
 <body style="margin:0;padding:0;background:#F5F7FB;font-family:Arial,sans-serif;color:#111827;">
 
@@ -19,7 +19,7 @@
                             </h2>
 
                             <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#64748B;">
-                                Anda telah diundang untuk menggunakan JagaKost sebagai penghuni.
+                                Anda telah diundang untuk menggunakan JagaCost sebagai penghuni.
                             </p>
 
                             <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#64748B;">

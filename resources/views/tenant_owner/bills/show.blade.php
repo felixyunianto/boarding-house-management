@@ -22,7 +22,7 @@ Informasi lengkap tagihan penghuni.
     </x-button>
     @endif
 
-    @if ($bill->status !== 'paid' || $bill->status !== 'cancelled')
+    @if ($bill->status !== 'paid')
     <x-button
         variant="outline-primary"
         icon="mdi-check-circle-outline"

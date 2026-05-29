@@ -28,10 +28,8 @@ class ResidentController extends Controller
         ));
     }
 
-    public function store(
-        Request $request,
-        ResidentService $residentService
-    ) {
+    public function store(Request $request, ResidentService $residentService)
+    {
 
         $request->validate([
             'name' => ['required', 'string', 'max:100'],

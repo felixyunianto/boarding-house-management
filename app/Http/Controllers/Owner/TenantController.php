@@ -3,14 +3,14 @@
 namespace App\Http\Controllers\Owner;
 
 use App\Http\Controllers\Controller;
-use App\Services\Tenant\TenantService;
+use App\Services\TenantOwner\TenantService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Throwable;
 
 class TenantController extends Controller
 {
-    public function index(TenantService $tenantService)
+    public function index(Request $request, TenantService $tenantService)
     {
         $tenants = $tenantService->paginateByOwner(Auth::id());
 

@@ -28,7 +28,7 @@ class ResidentInvitationMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Aktivasi Akun JagaKost',
+            subject: 'Aktivasi Akun JagaCost',
         );
     }
 

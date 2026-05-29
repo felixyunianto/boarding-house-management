@@ -68,12 +68,7 @@ class ResidentService
                 'token' => $invitation->token
             ]);
 
-            if (app()->environment('local')) {
-                session()->flash('invitation_url', $url);
-            } else {
-                Mail::to($user->email)
-                    ->send(new ResidentInvitationMail($user, $url));
-            }
+            Mail::to($user->email)->send(new ResidentInvitationMail($user, $url));
 
             $this->residentRepository->inactiveActiveRoomUsers($user->id);
 

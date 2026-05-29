@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Services\Tenant;
+namespace App\Services\TenantOwner;
 
 use App\Models\Tenant;
 use App\Models\User;
-use App\Repositories\TenantRepository;
+use App\Repositories\TenantOwner\TenantRepository;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +18,8 @@ class TenantService
 
     public function paginateByOwner(
         int $ownerId,
-        int $perPage = 10
+        int $perPage = 10,
+        ?string $search = null
     ) {
         return $this->tenantRepository
             ->paginateByOwner($ownerId, $perPage);
@@ -27,6 +28,7 @@ class TenantService
     public function create(User $owner, array $data): Tenant
     {
         $databaseName = $this->generateDatabaseName();
+
 
         // 1. Create tenant
         $tenant = Tenant::create([

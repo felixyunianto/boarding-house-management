@@ -12,11 +12,15 @@ class DashboardController extends Controller
         $stats = $dashboardService->getStats();
         $latestResidents = $dashboardService->getLatestResidents();
         $activities = $dashboardService->getActivities();
+        $monthlyRevenueChart = $dashboardService->getMonthlyRevenueChart();
+        $latestPayments = $dashboardService->getLatestPayments();
 
         return view('tenant_owner.dashboard.index', compact(
             'stats',
             'latestResidents',
-            'activities'
+            'activities',
+            'monthlyRevenueChart',
+            'latestPayments'
         ));
     }
 }

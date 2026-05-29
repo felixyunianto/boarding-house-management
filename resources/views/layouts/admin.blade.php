@@ -10,7 +10,7 @@
 
 <body>
     <div class="dashboard-layout">
-        @include('partials.sidebar', ['sidebar' => 'tenant-owner'])
+        @include('partials.sidebar', ['sidebar' => 'admin'])
 
         <div class="dashboard-main">
             @include('partials.navbar')

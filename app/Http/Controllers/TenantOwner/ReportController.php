@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers\TenantOwner;
 
+use App\Exports\FinancialReportExport;
 use App\Http\Controllers\Controller;
 use App\Services\TenantOwner\ReportService;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
@@ -39,5 +42,24 @@ class ReportController extends Controller
             'revenueRange',
             'expenseRange'
         ));
+    }
+
+    public function exportPdf(ReportService $reportService)
+    {
+        $data = $reportService->getFinancialReport();
+
+        $pdf = Pdf::loadView('pdf.financial-report', $data);
+
+        return $pdf->download(
+            'financial-report-' . now()->format('Y-m-d') . '.pdf'
+        );
+    }
+
+    public function exportExcel()
+    {
+        return Excel::download(
+            new FinancialReportExport(),
+            'financial-report-' . now()->format('Y-m-d') . '.xlsx'
+        );
     }
 }

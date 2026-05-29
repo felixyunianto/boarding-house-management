@@ -33,7 +33,7 @@ class BillGeneratedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Tagihan Baru JagaKost",
+            subject: "Tagihan Baru JagaCost",
         );
     }
 

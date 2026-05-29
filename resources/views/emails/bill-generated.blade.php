@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Tagihan Baru JagaKost</title>
+    <title>Tagihan Baru JagaCost</title>
 </head>
 
 <body style="
@@ -63,7 +63,7 @@
 
                                             <img
                                                 src="{{ config('app.url') . '/assets/images/logo.png' }}"
-                                                alt="JagaKost"
+                                                alt="JagaCost"
                                                 width="36"
                                                 height="36"
                                                 style="display:block;">
@@ -214,7 +214,7 @@
                                 line-height:1.8;
                                 color:#4B5563;
                             ">
-                                Silakan login ke dashboard JagaKost untuk melihat detail tagihan dan melakukan pembayaran sebelum tanggal jatuh tempo.
+                                Silakan login ke dashboard JagaCost untuk melihat detail tagihan dan melakukan pembayaran sebelum tanggal jatuh tempo.
                             </p>
 
                             <a
@@ -234,6 +234,15 @@
 
                             </a>
 
+                            <p style="
+                                margin:0 0 28px;
+                                font-size:15px;
+                                line-height:1.8;
+                                color:#4B5563;
+                            ">
+                                Abaikan email ini jika sudah melakukan pembayaran.
+                            </p>
+
                         </td>
                     </tr>
 
@@ -249,7 +258,7 @@
                                 font-size:13px;
                                 color:#6B7280;
                             ">
-                                Email ini dikirim otomatis oleh sistem JagaKost.
+                                Email ini dikirim otomatis oleh sistem JagaCost.
                             </p>
 
                             <p style="
@@ -257,7 +266,7 @@
                                 font-size:13px;
                                 color:#9CA3AF;
                             ">
-                                © {{ now()->year }} JagaKost. All rights reserved.
+                                © {{ now()->year }} JagaCost. All rights reserved.
                             </p>
 
                         </td>

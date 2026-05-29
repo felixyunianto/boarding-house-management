@@ -8,7 +8,7 @@
             </div>
 
             <div class="guest-brand-content">
-                <h1>JagaKost</h1>
+                <h1>JagaCost</h1>
                 <span>Kost Management</span>
             </div>
         </a>
@@ -26,10 +26,37 @@
             </a>
 
             @auth
-                <a href="{{ auth()->user()->role === 'super_admin' ? route('admin.dashboard') : route('owner.dashboard') }}"
-                   class="guest-navbar-button">
-                    Dashboard
-                </a>
+                @php
+                    $role = session('role');
+                @endphp
+
+                @if ($role === 'super_admin')
+                    <a
+                        href="{{ route('admin.dashboard') }}"
+                        class="guest-navbar-button">
+
+                        Dashboard
+
+                    </a>
+                @elseif ($role === 'owner')
+                    <a
+                        href="{{ route('owner.dashboard') }}"
+                        class="guest-navbar-button">
+
+                        Dashboard
+
+                    </a>
+                @elseif ($role === 'tenant')
+                    <a
+                        href="{{ route('tenant.dashboard', [
+                            'tenant' => session('tenant_subdomain')
+                        ]) }}"
+                        class="guest-navbar-button">
+
+                        Dashboard
+
+                    </a>
+                @endif
             @else
                 <a href="{{ route('login') }}">
                     Login

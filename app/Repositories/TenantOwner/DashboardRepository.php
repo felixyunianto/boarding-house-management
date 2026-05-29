@@ -27,26 +27,13 @@ class DashboardRepository
         $pendingResidents = User::query()->whereIn('id', $activeResidentIds)->where('status', 'pending')->count();
 
         return [
-            /**
-             * ROOMS
-             */
             'total_rooms' => $totalRooms,
             'occupied_rooms' => $occupiedRooms,
             'available_rooms' => $availableRooms,
-            /**
-             * RESIDENTS
-             */
             'active_residents' => $activeResidents,
-            /**
-             * OCCUPANCY
-             */
             'occupancy_rate' => $totalRooms > 0
                 ? round(($occupiedRooms / $totalRooms) * 100)
                 : 0,
-
-            /**
-             * REVENUE
-             */
             'monthly_revenue' => $monthlyRevenue,
             'unpaid_amount' => $unpaidAmount,
             'overdue_amount' => $overdueAmount,
@@ -118,5 +105,38 @@ class DashboardRepository
         }
 
         return collect($activities)->sortByDesc('time')->take(10)->values()->toArray();
+    }
+
+    public function getMonthlyRevenueChart(int $months = 6): array
+    {
+        $start = now()->copy()->subMonth($months - 1)->startOfMonth();
+        $end = now()->copy()->endOfMonth();
+
+        $payments  = Payment::query()->selectRaw('YEAR(paid_at) as year, MONTH(paid_at) as month, SUM(amount) as total')
+            ->where('status', 'paid')
+            ->whereBetween('paid_at', [$start, $end])
+            ->groupByRaw('YEAR(paid_at), MONTH(paid_at)')
+            ->get()
+            ->keyBy(fn($item) => $item->year . '-' . $item->month);
+
+        $data = [];
+
+        for ($i = 0; $i < $months; $i++) {
+            $date = $start->copy()->addMonths($i);
+            $key = $date->year . '-' . $date->month;
+
+            $data[] = [
+                'label' => strtoupper($date->translatedFormat('M')),
+                'total' => (int) ($payments[$key]->total ?? 0),
+                'active' => $date->isSameMonth(now()),
+            ];
+        }
+
+        return $data;
+    }
+
+    public function getLatestPayments(int $limit = 5)
+    {
+        return Payment::query()->with('bill.room')->where('status', 'paid')->latest('paid_at')->limit($limit)->get();
     }
 }

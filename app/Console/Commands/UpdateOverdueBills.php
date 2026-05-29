@@ -38,12 +38,16 @@ class UpdateOverdueBills extends Command
                     DB::purge('tenant');
                     DB::reconnect('tenant');
 
-                    Bill::query()
+                    $updated = Bill::query()
                         ->where('status', 'unpaid')
                         ->whereDate('due_date', '<', now())
                         ->update([
                             'status' => 'overdue',
                         ]);
+
+                    $this->info(
+                        "[{$tenant->name}] {$updated} overdue bills updated."
+                    );
                 }
             });
 

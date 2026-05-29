@@ -17,11 +17,11 @@ $menus = config("sidebar.$sidebar", []);
         <div class="brand-icon">
             <img
                 src="{{ asset('assets/images/logo.png') }}"
-                alt="JagaKost Logo">
+                alt="JagaCost Logo">
         </div>
 
         <div>
-            <h2>JagaKost</h2>
+            <h2>JagaCost</h2>
             <span>Management</span>
         </div>
     </div>
@@ -29,13 +29,13 @@ $menus = config("sidebar.$sidebar", []);
     <ul class="sidebar-menu">
         @foreach ($menus as $menu)
         @php
-        $isTenantRoute = $menu['tenant_route'] ?? false;
+            $isTenantRoute = $menu['tenant_route'] ?? false;
 
-        $url = $isTenantRoute
-        ? route($menu['route'], ['tenant' => request()->route('tenant')])
-        : route($menu['route']);
+            $url = $isTenantRoute
+            ? route($menu['route'], ['tenant' => request()->route('tenant')])
+            : route($menu['route']);
 
-        $isActive = request()->routeIs($menu['active'] ?? $menu['route']);
+            $isActive = request()->routeIs($menu['active'] ?? $menu['route']);
         @endphp
 
         <li>

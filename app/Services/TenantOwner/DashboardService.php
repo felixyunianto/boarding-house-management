@@ -24,4 +24,14 @@ class DashboardService
     {
         return $this->dashboardRepository->getActivities();
     }
+
+    public function getMonthlyRevenueChart(int $months = 6): array
+    {
+        return $this->dashboardRepository->getMonthlyRevenueChart($months);
+    }
+
+    public function getLatestPayments(int $limit = 5)
+    {
+        return $this->dashboardRepository->getLatestPayments($limit);
+    }
 }

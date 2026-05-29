@@ -8,7 +8,7 @@
                     </div>
 
                     <div>
-                        <h3>JagaKost</h3>
+                        <h3>JagaCost</h3>
                         <span>Modern Kost Management</span>
                     </div>
                 </a>
@@ -40,7 +40,7 @@
 
         <div class="footer-bottom">
             <p>
-                © {{ date('Y') }} JagaKost. All rights reserved.
+                © {{ date('Y') }} JagaCost. All rights reserved.
             </p>
             <div class="footer-socials">
                 <a href="">

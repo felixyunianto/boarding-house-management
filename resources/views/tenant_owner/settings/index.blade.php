@@ -85,7 +85,7 @@
 
         </div>
 
-        <div class="settings-section">
+        <!-- <div class="settings-section">
 
             <div class="settings-section-header">
                 <h3>Pengaturan Billing</h3>
@@ -140,9 +140,9 @@
 
             </div>
 
-        </div>
+        </div> -->
 
-        <div class="settings-section">
+        <!-- <div class="settings-section">
 
             <div class="settings-section-header">
                 <h3>Rekening Pembayaran</h3>
@@ -211,7 +211,7 @@
 
             </div>
 
-        </div>
+        </div> -->
 
     </div>
 

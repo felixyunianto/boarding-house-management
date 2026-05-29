@@ -118,7 +118,17 @@ Kelola tagihan penghuni kos.
                 </td>
 
                 <td>
-                    {{ $bill->period_label ?? $bill->period }}
+                    <div class="subdomain-cell">
+                        <strong>
+                            {{ $bill->period_start?->translatedFormat('F Y') ?? '-' }}
+                        </strong>
+
+                        <span>
+                            {{ $bill->period_start?->format('d M Y') ?? '-' }}
+                            -
+                            {{ $bill->period_end?->format('d M Y') ?? '-' }}
+                        </span>
+                    </div>
                 </td>
 
                 <td>

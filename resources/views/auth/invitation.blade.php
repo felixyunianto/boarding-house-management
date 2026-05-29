@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', 'Aktivasi Akun - JagaKost')
+@section('title', 'Aktivasi Akun - JagaCost')
 
 @section('content')
 <section class="invitation-page">
@@ -12,7 +12,7 @@
             </div>
 
             <div>
-                <h2>JagaKost</h2>
+                <h2>JagaCost</h2>
                 <span>Kost Management</span>
             </div>
         </div>

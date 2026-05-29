@@ -51,7 +51,7 @@ class AuthService
         if ($user->status !== 'active') {
             return (object) [
                 'success' => false,
-                'message' => 'Akun belum aktif'
+                'message' => 'Akun tidak / belum aktif'
             ];
         }
 
@@ -68,6 +68,11 @@ class AuthService
         Auth::login($user);
 
         request()->session()->regenerate();
+        
+        session([
+            'role' => $user->role,
+            'subdomain' => $user->tenants->first()
+        ]);
 
         return (object) [
             'success' => true,

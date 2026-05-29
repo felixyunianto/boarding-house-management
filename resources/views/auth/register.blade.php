@@ -1,6 +1,6 @@
 @extends('layouts.guest')
 
-@section('title', 'Register - JagaKost')
+@section('title', 'Register - JagaCost')
 
 @section('content')
 <section class="register-page">
@@ -12,7 +12,7 @@
                 </div>
 
                 <div>
-                    <h2>JagaKost</h2>
+                    <h2>JagaCost</h2>
                     <span>Modern Kost Management</span>
                 </div>
             </div>

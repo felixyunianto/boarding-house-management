@@ -3,6 +3,7 @@
     'variant' => 'primary',
     'size' => 'md',
     'icon' => null,
+    'fullWidth' => false
 ])
 
 @php
@@ -11,6 +12,7 @@
         'primary' => 'btn-primary',
         'secondary' => 'btn-secondary',
         'danger' => 'btn-danger',
+        'success' => 'btn-success',
         'outline-primary' => 'btn-outline-primary',
         'outline-danger' => 'btn-outline-danger',
         'outline' => 'btn-outline',
@@ -31,6 +33,7 @@
         'btn',
         $variants[$variant] ?? $variants['primary'],
         $sizes[$size] ?? $sizes['md'],
+        'full-width' => $fullWidth,
     ]) }}>
 
     @if ($icon)

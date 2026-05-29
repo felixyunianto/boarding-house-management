@@ -1,0 +1,25 @@
+.invoice-download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.invoice-download-btn:hover {
+    background: #F9FAFB;
+}
+
+.invoice-download-btn span {
+    margin-bottom: 0;
+}

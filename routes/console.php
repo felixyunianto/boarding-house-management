@@ -8,6 +8,6 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Schedule::command('bills:generate-monthly')->monthlyOn(30, '00:05');
-
-Schedule::command('bills:update-overdue')->dailyAt('00:10');
+Schedule::command('bills:update-overdue')->dailyAt('00:05');
+Schedule::command('bills:send-reminders')->dailyAt('08:00');
+Schedule::command('bills:generate-resident')->dailyAt('00:10');

@@ -39,7 +39,7 @@
         icon="mdi-web"
         label="Subdomain"
         value="{{ $tenant->subdomain }}"
-        description="{{ $tenant->subdomain }}.example.test" />
+        description="{{ $tenant->subdomain }}.jagacost.test" />
 
     <x-status-card
         icon="mdi-database-outline"

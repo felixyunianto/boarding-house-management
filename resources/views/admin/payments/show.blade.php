@@ -38,7 +38,7 @@
             <div>
                 <span>Kos</span>
                 <strong>{{ $payment->tenant_name ?? '-' }}</strong>
-                <small>{{ $payment->tenant_subdomain ?? '-' }}.example.test</small>
+                <small>{{ $payment->tenant_subdomain ?? '-' }}.jagacost.test</small>
             </div>
 
             <div>

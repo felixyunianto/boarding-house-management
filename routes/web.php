@@ -79,7 +79,7 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
  *  Super Admin Routes
  *  ==================== 
  * */
-Route::domain('example.test')
+Route::domain('jagacost.test')
     ->prefix('admin')
     ->middleware(['auth', 'role:super_admin'])
     ->name('admin.')
@@ -102,7 +102,7 @@ Route::domain('example.test')
  *  ==================== 
  * */
 
-Route::domain('example.test')
+Route::domain('jagacost.test')
     ->middleware(['auth', 'role:owner'])
     ->group(function () {
         Route::get('/dashboard', [OwnerDashboardController::class, 'index'])->name('owner.dashboard');
@@ -113,11 +113,12 @@ Route::domain('example.test')
  *  Tenant User Routes
  *  ==================== 
  * */
-Route::domain('{tenant}.example.test')->middleware(['auth', 'tenant'])->group(function () {
+Route::domain('{tenant}.jagacost.test')->middleware(['auth', 'tenant'])->group(function () {
     Route::prefix('owner')->middleware('role:owner')->group(function () {
         Route::get('/dashboard', [TenantOwnerDashboardController::class, 'index'])->name('tenant-owner.dashboard');
 
         Route::resource('/rooms', RoomController::class)->names('tenant-owner.rooms');
+        Route::post('/rooms/{room}/reactivate', [RoomController::class, 'activate'])->name('tenant-owner.rooms.activate');
 
         Route::resource('/residents', ResidentController::class)->names('tenant-owner.residents');
         Route::post('/residents/{resident}/reactivate', [ResidentController::class, 'reactivate'])->name('tenant-owner.residents.reactivate');

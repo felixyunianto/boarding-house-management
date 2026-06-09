@@ -37,7 +37,7 @@ class Tenant extends Model
 
     public function getUrlAttribute(): string
     {
-        return 'http://' . $this->subdomain . '.example.test:8080';
+        return 'http://' . $this->subdomain . '.jagacost.test:8080';
     }
 
     public function getOwnerDashboardUrlAttribute(): string

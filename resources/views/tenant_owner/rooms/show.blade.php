@@ -30,6 +30,15 @@ Informasi lengkap kamar dan status hunian.
                     Edit
                 </x-button>
 
+                @if($room->status === 'inactive')
+                <x-button
+                    size="sm"
+                    variant="outline-primary"
+                    icon="mdi-check-outline"
+                    onclick="openModal('activeRoomModal')">
+                    Aktifkan
+                </x-button>
+                @else
                 <x-button
                     size="sm"
                     variant="outline-danger"
@@ -37,6 +46,7 @@ Informasi lengkap kamar dan status hunian.
                     onclick="openModal('inactiveRoomModal')">
                     Nonaktifkan
                 </x-button>
+                @endif
 
             </div>
         </div>
@@ -282,6 +292,41 @@ Informasi lengkap kamar dan status hunian.
 
 </x-modal>
 
+<!-- Modal Activate -->
+<x-modal
+    id="activeRoomModal"
+    title="Aktifkan Kamar"
+    size="sm"
+    secondaryText="Cancel"
+    secondaryOnclick="closeModal('activeRoomModal')"
+    primaryText="Aktifkan"
+    primaryOnclick="submitActiveRoomForm()">
+
+    <form
+        id="activeRoomForm"
+        method="POST"
+        action="{{ route('tenant-owner.rooms.activate', [
+            'tenant' => request()->route('tenant'),
+            'room' => $room->id
+        ]) }}">
+
+        @csrf
+
+        <p class="modal-confirm-text">
+            Apakah Anda yakin ingin aktifkan kamar
+            <strong>{{ $room->name }}</strong>?
+        </p>
+
+    </form>
+
+</x-modal>
+
+<script>
+    function submitActiveRoomForm() {
+        document.getElementById('activeRoomForm').submit();
+    }
+</script>
+
 <script>
     function submitInactiveRoomForm() {
         document.getElementById('inactiveRoomForm').submit();
@@ -295,10 +340,10 @@ Informasi lengkap kamar dan status hunian.
 </script>
 
 @if (
-    $errors->updateRoom->has('name') ||
-    $errors->updateRoom->has('price') ||
-    $errors->updateRoom->has('status') ||
-    $errors->updateRoom->has('description')
+$errors->updateRoom->has('name') ||
+$errors->updateRoom->has('price') ||
+$errors->updateRoom->has('status') ||
+$errors->updateRoom->has('description')
 )
 
 <script>

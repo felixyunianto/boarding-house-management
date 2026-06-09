@@ -125,6 +125,6 @@ return [
 
     'protocol' => env('APP_PROTOCOL', 'http'),
 
-    'domain' => env('APP_DOMAIN', 'example.test:8080'),
+    'domain' => env('APP_DOMAIN', 'jagacost.test:8080'),
 
 ];

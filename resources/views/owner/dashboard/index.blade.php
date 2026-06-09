@@ -57,7 +57,7 @@
             </div>
 
             <a
-                href="http://{{ $tenant->subdomain }}.example.test:8080/owner/dashboard"
+                href="http://{{ $tenant->subdomain }}.jagacost.test:8080/owner/dashboard"
                 class="owner-tenant-btn">
 
                 <span>

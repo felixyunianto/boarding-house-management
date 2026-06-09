@@ -90,6 +90,15 @@ class RoomRepository
         ]);
     }
 
+    public function activate(int $id): void
+    {
+        $room = Room::findOrFail($id);
+
+        $room->update([
+            'status' => 'available',
+        ]);
+    }
+
     public function findWithHistory(int $id)
     {
         $room = Room::findOrFail($id);

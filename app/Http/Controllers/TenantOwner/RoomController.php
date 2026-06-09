@@ -98,4 +98,21 @@ class RoomController extends Controller
             return back()->with('error', 'Kamar gagal dinonaktifkan');
         }
     }
+
+    public function activate(string $tenant, int $room, RoomService $roomService)
+    {
+        try {
+            $roomService->activate($room);
+
+            return redirect()
+                ->route('tenant-owner.rooms.index', [
+                    'tenant' => $tenant,
+                ])
+                ->with('success', 'Kamar berhasil diaktifkan');
+        } catch (Throwable $e) {
+            report($e);
+
+            return back()->with('error', 'Kamar gagal diaktifkan');
+        }
+    }
 }

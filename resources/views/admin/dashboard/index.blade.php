@@ -111,7 +111,7 @@
                         </strong>
 
                         <span>
-                            {{ $tenant->subdomain }}.example.test
+                            {{ $tenant->subdomain }}.jagacost.test
                         </span>
 
                     </div>

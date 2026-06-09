@@ -67,7 +67,7 @@
                     <label>Subdomain</label>
 
                     <div class="input-static">
-                        {{ $tenantData->subdomain }}.example.test
+                        {{ $tenantData->subdomain }}.jagacost.test
                     </div>
                 </div>
 

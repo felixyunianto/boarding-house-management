@@ -100,7 +100,7 @@ class AuthService
             return config('app.url') . '/login';
         }
 
-        return 'http://' . $tenant->subdomain . '.example.test:8080/dashboard';
+        return 'http://' . $tenant->subdomain . '.jagacost.test:8080/dashboard';
     }
 
     public function logout()

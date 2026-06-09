@@ -58,7 +58,7 @@
                     <td>
                         <div class="subdomain-cell">
                             <strong>{{ $tenant->subdomain }}</strong>
-                            <span>{{ $tenant->subdomain }}.example.test</span>
+                            <span>{{ $tenant->subdomain }}.jagacost.test</span>
                         </div>
                     </td>
 

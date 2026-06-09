@@ -13,7 +13,7 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        $exists = User::where('email', 'admin@example.test')->first();
+        $exists = User::where('email', 'admin@jagacost.test')->first();
 
         if ($exists) {
             return;
@@ -21,7 +21,7 @@ class AdminSeeder extends Seeder
 
         User::create([
             'name' => 'Super Admin',
-            'email' => 'admin@example.test',
+            'email' => 'admin@jagacost.test',
             'password' => Hash::make('password'),
             'role' => 'super_admin',
             'status' => 'active',
@@ -29,7 +29,7 @@ class AdminSeeder extends Seeder
 
         User::create([
             'name' => 'Owner Pertama',
-            'email' => 'owner1@example.test',
+            'email' => 'owner1@jagacost.test',
             'password' => Hash::make('password'),
             'role' => 'owner',
             'status' => 'active',

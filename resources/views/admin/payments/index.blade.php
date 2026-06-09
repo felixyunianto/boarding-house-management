@@ -31,7 +31,7 @@ Pantau seluruh transaksi pembayaran dari semua kos.
 
             <div class="dashboard-list-content">
                 <strong>{{ $tenant->tenant_name }}</strong>
-                <span>{{ $tenant->transactions }} transaksi • {{ $tenant->tenant_subdomain }}.example.test</span>
+                <span>{{ $tenant->transactions }} transaksi • {{ $tenant->tenant_subdomain }}.jagacost.test</span>
             </div>
 
             <strong>
@@ -71,7 +71,7 @@ Pantau seluruh transaksi pembayaran dari semua kos.
                 <td>
                     <div class="subdomain-cell">
                         <strong>{{ $payment->tenant_name ?? '-' }}</strong>
-                        <span>{{ $payment->tenant_subdomain ?? '-' }}.example.test</span>
+                        <span>{{ $payment->tenant_subdomain ?? '-' }}.jagacost.test</span>
                     </div>
                 </td>
 
